@@ -56,3 +56,5 @@
 	signingkey = /home/stefan/.ssh/id_ed25519.pub
 [commit]
 	gpgsign = true
+[jj-aliases]
+	push = ["!sh", "-c", "if [ -f .pre-commit-config.yaml ]; then BRANCH=$(jj log -r @ --no-graph -T 'coalesce(remote_branches, \"@\")' | head -n1 | cut -d'@' -f1); if [ -n \"$BRANCH\" ]; then jj log -r \"$BRANCH::@\" --no-graph -T 'commit_id ++ \"\\n\"' | tail -n +2 | xargs -I {} sh -c 'jj util exec -r {} -- pre-commit run --all-files || exit 255'; fi; fi && jj git push \"$@\""]

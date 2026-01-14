@@ -50,6 +50,12 @@ mkdir -p "$HOME/.config/alacritty/"
 ln -sf "$SRC_DIR/other/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
 
 
+# AI Agents (OpenCode, Junie)
+mkdir -p "$HOME/.config/opencode/"
+mkdir -p "$HOME/.junie/"
+ln -sf "$SRC_DIR/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
+ln -sf "$SRC_DIR/AGENTS.md" "$HOME/.junie/AGENTS.md"
+
 #SSH
 if ! grep -q nixos /etc/os-release; then
     systemctl --user enable ssh-agent.service
