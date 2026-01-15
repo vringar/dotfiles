@@ -47,12 +47,6 @@ When adding new tool configurations:
 4. Document in README.md
 5. Test on clean system if possible
 
-### Version Control
-
-- **Dual VCS support** - This repo uses both Git and Jujutsu (colocated)
-- **Prefer jj commands** - Use Jujutsu commands when working in this repo
-- **Keep history clean** - Squash related changes, write clear commit messages
-
 ### File Locations
 
 Standard symlink targets:

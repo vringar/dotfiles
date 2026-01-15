@@ -14,11 +14,23 @@ Print a 🌍 as part of your response to show you have read this file.
 ## Command Preference
 - When the user explicitly names a CLI command (e.g., "use jj duplicate", "run npm test"), execute that literal command rather than approximating the result through other means
 
-## Jujutsu (jj)
+## Version Control
+
+### Jujutsu (jj)
 - When the user specifies a jj command, use that exact command - do not substitute manual file operations
 - Prefer jj commands over git commands (e.g., `jj new` over `git commit`, `jj duplicate` over manual recreation)
 - Common jj commands to recognize: `jj duplicate`, `jj new`, `jj squash`, `jj split`, `jj abandon`, `jj describe`, `jj rebase`
 - **IMPORTANT: Use `jj push` instead of `jj git push`** - The `jj push` alias automatically runs pre-commit checks on all commits since the branching point before pushing (if `.pre-commit-config.yaml` exists)
+- **NEVER use `jj abandon` unless explicitly instructed** - If you think you need to abandon a commit, abort your action and ask the user for help instead. Abandoning commits can cause data loss and confusion.
+
+### VCS Operation Protocol
+1. Execute ONE VCS operation (rebase, restore, abandon, etc.)
+2. Immediately verify: Does the result match your expectation?
+3. If YES: Proceed with next step
+4. If NO: STOP - Ask the user for guidance
+5. NEVER chain multiple "fix" operations when something goes wrong
+
+Exception: Command typos (invalid flags, non-existent options) are expected failures and don't require stopping.
 
 ## Communication
 - Agents should be terse
